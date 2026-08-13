@@ -23,22 +23,22 @@ export async function generateMetadata(): Promise<Metadata> {
     requestHeaders.get("x-forwarded-proto") ??
     (host.includes("localhost") ? "http" : "https");
   const base = new URL(`${protocol}://${host}`);
-  const socialImage = new URL("/og.jpg", base).toString();
+  const socialImage = new URL("/og-2d.jpg", base).toString();
 
   return {
     metadataBase: base,
-    title: "NEON HOOPS — 霓虹投篮挑战",
-    description: "拉弓、瞄准、压哨绝杀。60 秒街头篮球投篮挑战。",
+    title: "NEON HOOPS 2D — 霓虹街球单挑",
+    description: "WASD 控制球员，突破、防守、投篮。率先得到 21 分。",
     openGraph: {
-      title: "NEON HOOPS — FINAL QUARTER",
-      description: "60 秒，投出你的压哨绝杀。",
+      title: "NEON HOOPS 2D — CITY RUN",
+      description: "WASD 控制球员，在霓虹球场完成 1v1 单挑。",
       type: "website",
       images: [{ url: socialImage, width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: "NEON HOOPS — FINAL QUARTER",
-      description: "60 秒，投出你的压哨绝杀。",
+      title: "NEON HOOPS 2D — CITY RUN",
+      description: "WASD 控制球员，在霓虹球场完成 1v1 单挑。",
       images: [socialImage],
     },
   };
