@@ -122,7 +122,10 @@ export default function NeonHoops() {
   const hudTimeRef = useRef(0);
   const [overlay, setOverlay] = useState<Overlay>("ready");
   const [soundOn, setSoundOn] = useState(true);
-  const [hud, setHud] = useState<Hud>(INITIAL_HUD);
+  const [hud, setHud] = useState<Hud>(() => ({
+    ...INITIAL_HUD,
+    best: Number.parseInt(localStorage.getItem("neon-hoops-2d-best") ?? "0", 10) || 0,
+  }));
 
   const syncHud = useCallback((force = false) => {
     const game = gameRef.current;
@@ -343,7 +346,6 @@ export default function NeonHoops() {
       audio: null,
       result: "",
     };
-    setHud((current) => ({ ...current, best }));
     return () => {
       gameRef.current?.audio?.close();
       if (frameRef.current) cancelAnimationFrame(frameRef.current);
@@ -1002,7 +1004,6 @@ export default function NeonHoops() {
               ref={canvasRef}
               className="runner-canvas"
               tabIndex={0}
-              role="application"
               aria-label="2D 篮球场。WASD 移动，Shift 冲刺，长按空格蓄力并松开投篮，防守时按 E 抢断。"
             />
             {overlay !== "playing" && (
